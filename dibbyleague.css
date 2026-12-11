@@ -3,9 +3,18 @@
     src: url('../fonts/avega.italic.ttf') format('truetype');
 }
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
-    margin-left: auto;
-    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
     background-color: rgb(236, 236, 236);
     font-family: 'Avega', sans-serif;
 }
@@ -17,9 +26,10 @@ body {
 
 .site-nav {
     display: flex;
-    position: fixed;
+    position: sticky;
     align-items: center;
     top: 0;
+    z-index: 1;
     width: 100%;
     color: rgb(255, 255, 255);
     background-color: #282634;
@@ -33,17 +43,16 @@ body {
 .site-content {
     display: flex;
     flex-direction: column;
+    flex: 1;
+    width: 100%;
     max-width: 85%;
-    height: calc(100vh - 15vh - 5vh);
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 150px;
-    margin-bottom: 25px;
+    margin: 25px auto;
 }
 
 .constitution {
+    display: flex;
+    flex-direction: column;
     width: 85%;
-    height: 100%;
     margin: 0 auto;
 }
 
@@ -52,21 +61,40 @@ iframe {
     margin: 0 auto;
     width: 100%;
     max-width: 750px;
-    height: 100%;
+    /* Fill the screen below the nav and above the footer */
+    height: calc(100vh - 120px - 5vh - 50px);
+    height: calc(100dvh - 120px - 5vh - 50px);
+    min-height: 400px;
     border: none;
     background-color: white;
 }
 
+.doc-link {
+    display: none;
+    margin: 12px auto 0;
+    padding: 10px 16px;
+    border-radius: 6px;
+    color: rgb(255, 255, 255);
+    background-color: #282634;
+    text-align: center;
+    text-decoration: none;
+}
+
 footer {
     display: flex;
+    align-items: center;
     padding: 0 1rem;
     margin: 0;
     width: 100%;
-    height: 5vh;
+    min-height: 5vh;
     color: rgb(255, 255, 255);
     background-color: #282634;
     text-align: center;
     justify-content: center;
+}
+
+footer p {
+    margin: 0.5rem 0;
 }
 
 @media (max-width: 810px) {
@@ -74,17 +102,31 @@ footer {
         font-size: 18px;
     }
 
+    .logo {
+        max-width: 80px;
+        max-height: 80px;
+    }
+
     .site-content {
         max-width: 100%;
+        margin: 0;
     }
 
+    /* Let the document use the full screen width on phones */
     .constitution {
-        padding: 5px;
-        width: 90%;
+        width: 100%;
+        padding: 0;
     }
 
-    .logo {
-        max-width: 120px;
+    iframe {
+        max-width: none;
+        height: calc(100vh - 80px - 5vh - 70px);
+        height: calc(100dvh - 80px - 5vh - 70px);
+    }
+
+    .doc-link {
+        display: block;
+        margin: 8px auto;
     }
 
     .site-nav h1 {
